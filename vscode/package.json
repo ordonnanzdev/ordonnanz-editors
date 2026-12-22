@@ -1,0 +1,43 @@
+{
+  "name": "ordonnanz",
+  "displayName": "ordonnanz",
+  "description": "Diagnostics, completion, hover and quick fixes for ordonnanz profiles",
+  "version": "0.1.0",
+  "publisher": "ordonnanz",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Linters", "Programming Languages"],
+  "activationEvents": ["onLanguage:jsonc"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "jsonc",
+        "extensions": [".ordn"]
+      }
+    ],
+    "configuration": {
+      "title": "ordonnanz",
+      "properties": {
+        "ordonnanz.server.path": {
+          "type": "string",
+          "default": "ordonnanz",
+          "description": "Path to the ordonnanz binary that speaks LSP."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.0"
+  }
+}
